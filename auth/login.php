@@ -12,12 +12,13 @@ if(isset($_POST['login'])){
 
     if ($user && password_verify($password, $user['password'])){
         $_SESSION['user_id']= $user['id'];
-        $_SESSION['role']- $user['role'];
+        $_SESSION['username']= $user['username'];
+        $_SESSION['role']= $user['role'];
 
         if($user['role'] == 'admin'){
-            header("location: admin/index.php");
+            header("location: ../admin/index.php");
         } else {
-            header("location: user/index.php");
+            header("location: ../user/index.php");
         }
     }
 else{
