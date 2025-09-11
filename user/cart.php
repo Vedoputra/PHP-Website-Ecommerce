@@ -9,14 +9,14 @@ if(!isset($_SESSION['role']) || $_SESSION['role'] != 'user'){
 }
 
 $user_id= $_SESSION['user_id'];
-$result= mysqli_query($conn, "SELECT cart.*, product.name, product.price, product.image
-                        from cart JOIN products ON cart.product_id = product.id 
+$result= mysqli_query($conn, "SELECT cart.*, products.name, products.price, products.image
+                        from cart JOIN products ON cart.product_id = products.id 
                         WHERE cart.user_id='$user_id'");
 
 ?>
 
 <h2>Keranjang Belanja</h2>
-<a href="index.php">Kembali ke Katalog</a>
+<a href="katalog.php">Kembali ke Katalog</a>
 <hr>
 
 <table border="1" cellpadding="10" cellspacing="0">
@@ -37,7 +37,7 @@ $result= mysqli_query($conn, "SELECT cart.*, product.name, product.price, produc
     ?>
 
     <tr>
-        <td><img src="../uploads/ <?= $row['image'];?>" width="60"></td>
+        <td><img src="../uploads/<?= $row['image'];?>" width="60"></td>
         <td><?=$row['name'];?></td>
         <td>Rp <?= number_format($row['price']); ?></td>
         <td><?=$row['quantity']; ?></td>

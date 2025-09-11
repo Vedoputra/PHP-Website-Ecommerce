@@ -8,7 +8,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
 }
 
 $id=$_GET['id'];
-$product= mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM product WHERE id =$id"));
+$product= mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM products WHERE id =$id"));
 
 if(isset($_POST['update'])){
     $name=$_POST['name'];

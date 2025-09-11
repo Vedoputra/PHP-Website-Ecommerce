@@ -8,7 +8,7 @@ if(!isset($_SESSION['role'])||$_SESSION['role'] != 'admin'){
     exit;
 }
 
-$result = mysqli_query($conn, "SELECT * FROM product");
+$result = mysqli_query($conn, "SELECT * FROM products");
 ?>
 
 <h2>DAFTAR PRODUCT</h2>
@@ -33,8 +33,8 @@ $result = mysqli_query($conn, "SELECT * FROM product");
         <td><?=$row['stock']; ?></td>
         <td><img src="../uploads/<?= $row['image']; ?>" width="60"></td>
         <td>
-            <a href="edit_product.php =<?= $row['id'];?>">Edit Product</a>
-            <a href="delee_product.php=<?= $row['id']?>" onclick="return confirm('yakin hapus?')">Delete</a>
+            <a href="edit_product.php?id=<?= $row['id'];?>">Edit Product</a>
+            <a href="delete_product.php?id=<?= $row['id']?>" onclick="return confirm('yakin hapus?')">Delete</a>
         </td>
     </tr>
     <?php endwhile;?>
